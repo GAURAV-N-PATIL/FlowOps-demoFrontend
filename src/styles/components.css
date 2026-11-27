@@ -1467,3 +1467,48 @@
   gap: 0.6rem;
   margin-top: auto;
 }
+
+/* ── Shared detail content (approvals and recommendations) ────────────── */
+.detail {
+  display: grid;
+  gap: 1rem;
+}
+
+.detail__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.detail__grid dt {
+  color: rgb(var(--flow-text-secondary-rgb));
+  font-size: 0.72rem;
+}
+.detail__grid dd {
+  margin: 0.25rem 0 0;
+  color: rgb(var(--flow-text-rgb) / 0.94);
+  font-size: 0.85rem;
+}
+
+.detail__note {
+  color: rgb(var(--flow-text-secondary-rgb));
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.detail__headline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.detail__headline-text {
+  color: var(--flow-text);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.detail__copy {
+  color: rgb(var(--flow-text-secondary-rgb));
+  font-size: 0.9rem;
+  line-height: 1.6;
+}

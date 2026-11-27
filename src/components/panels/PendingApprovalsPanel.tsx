@@ -1,8 +1,25 @@
+import { useState, type KeyboardEvent } from 'react';
 import { Clock } from 'lucide-react';
 import { useDemo } from '../../contexts/DemoContext';
-import type { Approval } from '../../types/panels';
+import type { Approval, ApprovalState } from '../../types/panels';
+import { Modal } from '../overlays/Modal';
+import { Button } from '../ui/Button';
 import { StatusBadge } from '../ui/StatusBadge';
 import { DashboardPanel } from './DashboardPanel';
+
+const stateLabels: Record<ApprovalState, string> = {
+  pending: 'Pending',
+  approved: 'Approved',
+  rejected: 'Rejected',
+};
+
+function ApprovalStateTag({ state }: { state: ApprovalState }) {
+  return (
+    <span className="approval-state" data-state={state}>
+      {stateLabels[state]}
+    </span>
+  );
+}
 
 function Waiting({ value }: { value: string }) {
   return (
@@ -13,11 +30,28 @@ function Waiting({ value }: { value: string }) {
   );
 }
 
-function ApprovalsContent({ approvals, expanded = false }: { approvals: readonly Approval[]; expanded?: boolean }) {
+interface ApprovalsContentProps {
+  approvals: readonly Approval[];
+  expanded?: boolean;
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+}
+
+/**
+ * Five-column table from tablet width up; stacked cards on phones. Both come from the same data and
+ * CSS shows one of them, so a five-column table is never squeezed onto a small screen.
+ */
+function ApprovalsContent({ approvals, expanded = false, selectedId, onSelect }: ApprovalsContentProps) {
+  const handleRowKeyDown = (event: KeyboardEvent<HTMLElement>, id: string) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    onSelect(id);
+  };
+
   return (
     <div className="approvals" data-expanded={expanded ? 'true' : undefined}>
       <table className="approvals-table">
-        <caption className="sr-only">Pending approvals.</caption>
+        <caption className="sr-only">Pending approvals. Select a request to open its demo details.</caption>
         <colgroup>
           <col style={{ width: '29%' }} />
           <col style={{ width: '19%' }} />
@@ -36,8 +70,25 @@ function ApprovalsContent({ approvals, expanded = false }: { approvals: readonly
         </thead>
         <tbody>
           {approvals.map((approval) => (
-            <tr key={approval.id}>
-              <th scope="row">{approval.request}</th>
+            <tr
+              key={approval.id}
+              data-state={approval.state}
+              data-selected={approval.id === selectedId ? 'true' : undefined}
+              onClick={() => onSelect(approval.id)}
+            >
+              <th scope="row">
+                <button
+                  type="button"
+                  className="approval-open"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onSelect(approval.id);
+                  }}
+                >
+                  {approval.request}
+                </button>
+                {approval.state !== 'pending' && <ApprovalStateTag state={approval.state} />}
+              </th>
               <td>{approval.department}</td>
               <td>{approval.owner}</td>
               <td>
@@ -54,7 +105,13 @@ function ApprovalsContent({ approvals, expanded = false }: { approvals: readonly
       <ul role="list" className="approval-cards">
         {approvals.map((approval) => (
           <li key={approval.id}>
-            <div className="approval-card">
+            <button
+              type="button"
+              className="approval-card"
+              data-state={approval.state}
+              onClick={() => onSelect(approval.id)}
+              onKeyDown={(event) => handleRowKeyDown(event, approval.id)}
+            >
               <span className="approval-card__head">
                 <span className="approval-card__title">{approval.request}</span>
                 <StatusBadge status={approval.risk} shape="tag" srPrefix="Risk level:" />
@@ -75,7 +132,8 @@ function ApprovalsContent({ approvals, expanded = false }: { approvals: readonly
                   </span>
                 </span>
               </span>
-            </div>
+              {approval.state !== 'pending' && <ApprovalStateTag state={approval.state} />}
+            </button>
           </li>
         ))}
       </ul>
@@ -84,16 +142,88 @@ function ApprovalsContent({ approvals, expanded = false }: { approvals: readonly
 }
 
 export function PendingApprovalsPanel() {
-  const { approvals } = useDemo();
+  const { approvals, decideApproval } = useDemo();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = approvals.find((approval) => approval.id === selectedId) ?? null;
+
+  const decide = (state: 'approved' | 'rejected') => {
+    if (!selected) return;
+    decideApproval(selected.id, state);
+    setSelectedId(null);
+  };
 
   return (
-    <DashboardPanel
-      id="panel-approvals"
-      title="Pending approvals"
-      className="panel--approvals"
-      expandedView={<ApprovalsContent approvals={approvals} expanded />}
-    >
-      <ApprovalsContent approvals={approvals} />
-    </DashboardPanel>
+    <>
+      <DashboardPanel
+        id="panel-approvals"
+        title="Pending approvals"
+        className="panel--approvals"
+        expandedView={
+          <ApprovalsContent
+            approvals={approvals}
+            expanded
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+          />
+        }
+      >
+        <ApprovalsContent approvals={approvals} selectedId={selectedId} onSelect={setSelectedId} />
+      </DashboardPanel>
+
+      <Modal
+        open={selected !== null}
+        onClose={() => setSelectedId(null)}
+        title={selected?.request ?? 'Approval details'}
+        description="Approval details are sample data. Decisions only change this browser tab."
+        body={
+          selected && (
+            <div className="detail">
+              <dl className="detail__grid">
+                <div>
+                  <dt>Department</dt>
+                  <dd>{selected.department}</dd>
+                </div>
+                <div>
+                  <dt>Owner</dt>
+                  <dd>{selected.owner}</dd>
+                </div>
+                <div>
+                  <dt>Risk level</dt>
+                  <dd>
+                    <StatusBadge status={selected.risk} shape="tag" srPrefix="Risk level:" />
+                  </dd>
+                </div>
+                <div>
+                  <dt>Waiting</dt>
+                  <dd>
+                    <Waiting value={selected.waiting} />
+                  </dd>
+                </div>
+                <div>
+                  <dt>Demo status</dt>
+                  <dd>
+                    <ApprovalStateTag state={selected.state} />
+                  </dd>
+                </div>
+              </dl>
+              <p className="detail__note">No approver, notification or external system is connected.</p>
+            </div>
+          )
+        }
+      >
+        {selected?.state === 'pending' ? (
+          <>
+            <Button variant="secondary" onClick={() => decide('rejected')}>
+              Reject (demo)
+            </Button>
+            <Button onClick={() => decide('approved')}>Approve (demo)</Button>
+          </>
+        ) : (
+          <Button variant="secondary" onClick={() => setSelectedId(null)}>
+            Close
+          </Button>
+        )}
+      </Modal>
+    </>
   );
 }
