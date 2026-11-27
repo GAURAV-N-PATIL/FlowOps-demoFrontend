@@ -22,7 +22,7 @@ The archive is an implementation guide only and is ignored by Git.
 | 5 | Dashboard panels: active workflow, approvals, AI recommendations | Complete |
 | 6 | Interactions: search, period, modal, popovers, drawers, approvals | Complete |
 | 7 | GSAP animations and reduced-motion handling | Complete |
-| 8 | Routing and custom 404 | Pending |
+| 8 | Routing and custom 404 | Complete |
 | 9 | Responsive refinement | Pending |
 | 10 | Final quality assurance and documentation | Pending |
 
@@ -51,6 +51,9 @@ The archive is an implementation guide only and is ignored by Git.
 | 7 | `npm run build` | Passed |
 | 7 | Puppeteer interaction suite with motion enabled | Passed |
 | 7 | Puppeteer reduced-motion check | Passed |
+| 8 | `npm run typecheck` | Passed |
+| 8 | `npm run build` | Passed |
+| 8 | Puppeteer routing and 404 checks | Passed |
 
 ## Notes
 
