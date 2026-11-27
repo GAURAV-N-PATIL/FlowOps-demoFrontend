@@ -28,5 +28,3 @@ export const metricsByPeriod: Record<Period, readonly Metric[]> = {
     { id: 'failed-tasks', label: 'Failed tasks', value: '21', icon: TriangleAlert },
   ],
 };
-
-export const metrics = metricsByPeriod.today;
