@@ -1,0 +1,39 @@
+# FlowOps — Implementation Workflow
+
+This file tracks the reconstruction of the approved Phase 8 FlowOps frontend from the reference archive.
+The archive is an implementation guide only and is ignored by Git.
+
+## Source of truth
+
+- Visual design, palette, dashboard composition, custom SVG cards, connector geometry, animations,
+  interactions, responsive behaviour, mock data, routing and the custom 404 all come from the Phase 8
+  reference implementation.
+- No redesign, no new palette, no additional decorative animation.
+
+## Phases
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 0 | Reference analysis and repository preparation | In progress |
+| 1 | Project foundation: Vite, React, TypeScript, Tailwind, tokens | Pending |
+| 2 | Application shell: navigation, header, search, profile, notifications | Pending |
+| 3 | Dashboard foundation: intro, KPI cards, primary action | Pending |
+| 4 | Workflow visualization: SVG cards, connectors, priority key | Pending |
+| 5 | Dashboard panels: active workflow, approvals, AI recommendations | Pending |
+| 6 | Interactions: search, period, modal, popovers, drawers, approvals | Pending |
+| 7 | GSAP animations and reduced-motion handling | Pending |
+| 8 | Routing and custom 404 | Pending |
+| 9 | Responsive refinement | Pending |
+| 10 | Final quality assurance and documentation | Pending |
+
+## Validation log
+
+| Phase | Command | Result |
+| --- | --- | --- |
+| 0 | `git check-ignore finalbuildflowops.zip` | Passed |
+
+## Notes
+
+- Reference archive: `finalbuildflowops.zip` (ignored, never committed).
+- Reference extraction used only for analysis in a temporary directory outside the repository.
+- Commits follow conventional commit messages and reflect real implementation milestones.
