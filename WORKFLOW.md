@@ -24,7 +24,7 @@ The archive is an implementation guide only and is ignored by Git.
 | 7 | GSAP animations and reduced-motion handling | Complete |
 | 8 | Routing and custom 404 | Complete |
 | 9 | Responsive refinement | Complete |
-| 10 | Final quality assurance and documentation | Pending |
+| 10 | Final quality assurance and documentation | Complete |
 
 ## Validation log
 
@@ -58,9 +58,21 @@ The archive is an implementation guide only and is ignored by Git.
 | 9 | `npm run build` | Passed |
 | 9 | Overflow checks at 1600×900, 1440×900, 1024×768, 768×1024, 390×844 | Passed |
 | 9 | Interaction suite after responsive changes | Passed |
+| 10 | `npm run typecheck` | Passed |
+| 10 | `npm run build` | Passed |
+| 10 | axe-core WCAG A/AA audit in headless Chromium | Passed (0 violations) |
+| 10 | Puppeteer interaction suite | Passed |
+| 10 | Puppeteer routing, document title and 404 checks | Passed |
+| 10 | Puppeteer reduced-motion check | Passed |
+| 10 | Overflow checks at 1600×900, 1440×900, 1024×768, 768×1024, 390×844 | Passed |
+| 10 | Console, page error and failed request check across all routes | Passed |
+| 10 | Documentation and screenshot review | Passed |
 
 ## Notes
 
 - Reference archive: `finalbuildflowops.zip` (ignored, never committed).
 - Reference extraction used only for analysis in a temporary directory outside the repository.
 - Commits follow conventional commit messages and reflect real implementation milestones.
+- Final deliverable contains only source, configuration, documentation and the dashboard screenshot;
+  dependencies, build output, the reference archive and temporary QA files stay untracked.
+- QA scripts and browser tooling live outside the repository under the temporary workspace.
