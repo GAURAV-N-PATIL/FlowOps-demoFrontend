@@ -39,7 +39,7 @@ export function NotificationLink() {
       trigger={({ open, toggle, controlsId }) => (
         <Tooltip label="Notifications" side="bottom">
           <IconButton
-            label={unreadIds.size > 0 ? `Notifications, ${unreadIds.size} unread` : 'Notifications, no unread items'}
+            label={unreadIds.size > 0 ? `Notifications, ${notificationCount(unreadIds.size)} unread` : 'Notifications, no unread items'}
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls={controlsId}
@@ -146,7 +146,6 @@ export function ProfileLink() {
         <button
           type="button"
           className="pill profile"
-          aria-label="Profile: Liam Anderson, Operations Manager"
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={controlsId}

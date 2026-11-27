@@ -44,4 +44,4 @@ export const navItems: readonly NavItem[] = [
 
 /** Accessible name for a nav control, including its count badge when it has one. */
 export const navAriaLabel = (item: NavItem): string =>
-  item.badge ? `${item.label}, ${Number(item.badge)} new` : item.label;
+  item.badge ? `${item.label}, ${item.badge} new` : item.label;
