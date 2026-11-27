@@ -1,5 +1,6 @@
 @import './styles/tokens.css';
 @import './styles/ambient.css';
+@import './styles/components.css';
 
 @tailwind base;
 @tailwind components;
@@ -66,27 +67,4 @@
     min-height: 100vh;
     min-height: 100svh;
   }
-}
-
-/* Temporary foundation view, replaced by the application shell in the next phase. */
-.foundation-preview {
-  position: relative;
-  z-index: var(--z-content);
-  display: grid;
-  place-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  gap: 0.5rem;
-  padding: var(--flow-gutter);
-  text-align: center;
-}
-
-.foundation-preview h1 {
-  font-size: var(--flow-text-title);
-  font-weight: 520;
-  letter-spacing: -0.025em;
-}
-
-.foundation-preview p {
-  color: var(--flow-text-secondary);
 }

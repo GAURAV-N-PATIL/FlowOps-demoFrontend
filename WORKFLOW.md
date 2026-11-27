@@ -16,7 +16,7 @@ The archive is an implementation guide only and is ignored by Git.
 | --- | --- | --- |
 | 0 | Reference analysis and repository preparation | Complete |
 | 1 | Project foundation: Vite, React, TypeScript, Tailwind, tokens | Complete |
-| 2 | Application shell: navigation, header, search, profile, notifications | Pending |
+| 2 | Application shell: navigation, header, search, profile, notifications | Complete |
 | 3 | Dashboard foundation: intro, KPI cards, primary action | Pending |
 | 4 | Workflow visualization: SVG cards, connectors, priority key | Pending |
 | 5 | Dashboard panels: active workflow, approvals, AI recommendations | Pending |
@@ -34,6 +34,8 @@ The archive is an implementation guide only and is ignored by Git.
 | 1 | `npm run dev -- --port 5180` | Passed (HTTP 200) |
 | 1 | `npm run typecheck` | Passed |
 | 1 | `npm run build` | Passed |
+| 2 | `npm run typecheck` | Passed |
+| 2 | `npm run build` | Passed |
 
 ## Notes
 

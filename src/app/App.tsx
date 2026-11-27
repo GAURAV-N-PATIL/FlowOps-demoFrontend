@@ -1,13 +1,15 @@
-import { AmbientBackground } from './AmbientBackground';
+import { BrowserRouter } from 'react-router-dom';
+import { ToastViewport } from '../components/overlays/ToastViewport';
+import { DemoProvider } from '../contexts/DemoContext';
+import { AppRoutes } from './router';
 
 export default function App() {
   return (
-    <div className="app-shell min-h-app">
-      <AmbientBackground />
-      <main className="foundation-preview">
-        <h1>FlowOps</h1>
-        <p>Automation Center foundation</p>
-      </main>
-    </div>
+    <DemoProvider>
+      <BrowserRouter>
+        <AppRoutes />
+        <ToastViewport />
+      </BrowserRouter>
+    </DemoProvider>
   );
 }
