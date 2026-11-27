@@ -23,7 +23,7 @@ The archive is an implementation guide only and is ignored by Git.
 | 6 | Interactions: search, period, modal, popovers, drawers, approvals | Complete |
 | 7 | GSAP animations and reduced-motion handling | Complete |
 | 8 | Routing and custom 404 | Complete |
-| 9 | Responsive refinement | Pending |
+| 9 | Responsive refinement | Complete |
 | 10 | Final quality assurance and documentation | Pending |
 
 ## Validation log
@@ -54,6 +54,10 @@ The archive is an implementation guide only and is ignored by Git.
 | 8 | `npm run typecheck` | Passed |
 | 8 | `npm run build` | Passed |
 | 8 | Puppeteer routing and 404 checks | Passed |
+| 9 | `npm run typecheck` | Passed |
+| 9 | `npm run build` | Passed |
+| 9 | Overflow checks at 1600×900, 1440×900, 1024×768, 768×1024, 390×844 | Passed |
+| 9 | Interaction suite after responsive changes | Passed |
 
 ## Notes
 

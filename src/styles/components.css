@@ -1665,3 +1665,20 @@
 .preview__copy + .preview__copy {
   margin-top: -0.2rem;
 }
+
+/* Mobile safe areas: fixed chrome clears the home indicator on notched devices. The values collapse
+   to the existing spacing when env() is unsupported or zero. */
+@media (max-width: 767px) {
+  .app-frame__main {
+    padding-bottom: calc(var(--flow-mobile-nav-h) + 2.25rem + env(safe-area-inset-bottom));
+  }
+  .mobile-nav {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .demo-disclosure {
+    bottom: calc(var(--flow-mobile-nav-h) + 0.75rem + env(safe-area-inset-bottom));
+  }
+  .toast-viewport {
+    bottom: calc(var(--flow-mobile-nav-h) + 2.45rem + env(safe-area-inset-bottom));
+  }
+}
