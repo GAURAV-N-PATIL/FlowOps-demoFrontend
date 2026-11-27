@@ -21,7 +21,7 @@ The archive is an implementation guide only and is ignored by Git.
 | 4 | Workflow visualization: SVG cards, connectors, priority key | Complete |
 | 5 | Dashboard panels: active workflow, approvals, AI recommendations | Complete |
 | 6 | Interactions: search, period, modal, popovers, drawers, approvals | Complete |
-| 7 | GSAP animations and reduced-motion handling | Pending |
+| 7 | GSAP animations and reduced-motion handling | Complete |
 | 8 | Routing and custom 404 | Pending |
 | 9 | Responsive refinement | Pending |
 | 10 | Final quality assurance and documentation | Pending |
@@ -47,6 +47,10 @@ The archive is an implementation guide only and is ignored by Git.
 | 6 | `npm run typecheck` | Passed |
 | 6 | `npm run build` | Passed |
 | 6 | Puppeteer interaction suite (search, period, dialogs, approvals, recommendations, popovers) | Passed |
+| 7 | `npm run typecheck` | Passed |
+| 7 | `npm run build` | Passed |
+| 7 | Puppeteer interaction suite with motion enabled | Passed |
+| 7 | Puppeteer reduced-motion check | Passed |
 
 ## Notes
 

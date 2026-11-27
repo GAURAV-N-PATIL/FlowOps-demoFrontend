@@ -1512,3 +1512,109 @@
   font-size: 0.9rem;
   line-height: 1.6;
 }
+/* ==========================================================================
+   Phase 6 — brief overlay and toast motion. The dashboard entrance itself is
+   driven by scoped GSAP timelines in AppShell and DashboardPage.
+   ========================================================================== */
+@keyframes flow-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes flow-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flow-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes flow-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flow-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flow-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+.dialog[open]::backdrop,
+.drawer[open]::backdrop {
+  animation: flow-fade-in 0.2s ease-out both;
+}
+.dialog[open] .dialog__panel {
+  animation: flow-dialog-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.drawer[open] .drawer__panel {
+  animation: flow-drawer-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.popover,
+.search-results {
+  animation: flow-popover-in 0.16s ease-out both;
+}
+.toast {
+  animation: flow-toast-in 0.2s ease-out both;
+}
+.toast[data-closing='true'] {
+  animation: flow-toast-out 0.18s ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-result,
+  .notification,
+  .popover__menu-link {
+    transition: none;
+  }
+  .dialog[open]::backdrop,
+  .drawer[open]::backdrop,
+  .dialog[open] .dialog__panel,
+  .drawer[open] .drawer__panel,
+  .popover,
+  .search-results,
+  .toast,
+  .toast[data-closing='true'] {
+    animation: none;
+  }
+}

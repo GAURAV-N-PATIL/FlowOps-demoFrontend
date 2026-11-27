@@ -1,10 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
 import { isPreviewSlug, previewLabels } from '../../data/navigation';
 import { AmbientBackground } from '../../app/AmbientBackground';
 import { MobileNavigation } from './MobileNavigation';
 import { SidebarRail } from './SidebarRail';
 import { TopBar } from './TopBar';
+
+gsap.registerPlugin(useGSAP);
 
 /** Per-route document title, including the branded preview and 404 destinations. */
 function routeTitle(pathname: string): string {
@@ -36,6 +40,45 @@ export function AppShell() {
     document.getElementById('main-content')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [location.pathname]);
+
+  // Shell chrome fades in once; the dashboard owns the content entrance timeline.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const scope = shellRef.current;
+        if (!scope) return;
+
+        const topbarItems = scope.querySelectorAll('.topbar > *');
+        const railItems = scope.querySelectorAll('.rail__list > li');
+        const mobileNav = scope.querySelector('.mobile-nav');
+        const timeline = gsap.timeline({ defaults: { ease: 'power2.out', duration: 0.4 } });
+
+        if (topbarItems.length > 0) {
+          timeline.from(topbarItems, { autoAlpha: 0, y: -8, stagger: 0.05 }, 0);
+        }
+        if (railItems.length > 0) {
+          timeline.from(railItems, { autoAlpha: 0, x: -8, stagger: 0.035 }, 0.05);
+        }
+        if (mobileNav) {
+          timeline.from(mobileNav, { autoAlpha: 0, y: 10, duration: 0.35 }, 0.08);
+        }
+
+        // Drop the entrance transforms so they cannot leave long-lived stacking contexts behind.
+        timeline.set(topbarItems, { clearProps: 'transform' });
+        timeline.set(railItems, { clearProps: 'transform' });
+        if (mobileNav) timeline.set(mobileNav, { clearProps: 'transform' });
+
+        return () => {
+          timeline.kill();
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { scope: shellRef },
+  );
 
   return (
     <div ref={shellRef} className="app-shell min-h-app">
