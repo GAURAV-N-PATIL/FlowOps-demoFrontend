@@ -1,6 +1,7 @@
 @import './styles/tokens.css';
 @import './styles/ambient.css';
 @import './styles/components.css';
+@import './styles/workflow.css';
 
 @tailwind base;
 @tailwind components;

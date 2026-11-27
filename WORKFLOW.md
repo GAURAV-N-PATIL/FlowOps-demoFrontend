@@ -18,7 +18,7 @@ The archive is an implementation guide only and is ignored by Git.
 | 1 | Project foundation: Vite, React, TypeScript, Tailwind, tokens | Complete |
 | 2 | Application shell: navigation, header, search, profile, notifications | Complete |
 | 3 | Dashboard foundation: intro, KPI cards, primary action | Complete |
-| 4 | Workflow visualization: SVG cards, connectors, priority key | Pending |
+| 4 | Workflow visualization: SVG cards, connectors, priority key | Complete |
 | 5 | Dashboard panels: active workflow, approvals, AI recommendations | Pending |
 | 6 | Interactions: search, period, modal, popovers, drawers, approvals | Pending |
 | 7 | GSAP animations and reduced-motion handling | Pending |
@@ -38,6 +38,9 @@ The archive is an implementation guide only and is ignored by Git.
 | 2 | `npm run build` | Passed |
 | 3 | `npm run typecheck` | Passed |
 | 3 | `npm run build` | Passed |
+| 4 | `npm run typecheck` | Passed |
+| 4 | `npm run build` | Passed |
+| 4 | Headless Chromium render at 1440 × 900 | Passed |
 
 ## Notes
 
