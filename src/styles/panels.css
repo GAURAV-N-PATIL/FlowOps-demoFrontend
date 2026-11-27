@@ -1,0 +1,466 @@
+/* ==========================================================================
+   The three lower panels: Active Workflow, Pending approvals, AI recommendations.
+   Desktop: one row, widths 1 : 1.52 : 1 as in the reference, equal height.
+   Tablet: Active + recommendations side by side, approvals full width below.
+   Phone: one column, approvals as stacked cards.
+   ========================================================================== */
+
+.panel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--flow-gap);
+  margin-top: clamp(0.875rem, 1.8vw, 1.75rem);
+}
+
+@media (min-width: 768px) {
+  .panel-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'active recs'
+      'approvals approvals';
+  }
+  .panel--active {
+    grid-area: active;
+  }
+  .panel--approvals {
+    grid-area: approvals;
+  }
+  .panel--recs {
+    grid-area: recs;
+  }
+}
+
+@media (min-width: 1280px) {
+  .panel-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.52fr) minmax(0, 1fr);
+    grid-template-areas: 'active approvals recs';
+  }
+}
+
+/* ── Shared panel frame ───────────────────────────────────────────────── */
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: var(--flow-panel-pad);
+  border: 1px solid var(--flow-border-soft);
+  border-radius: var(--flow-radius-panel-lg);
+  background: linear-gradient(178deg, rgb(255 255 255 / 0.025), transparent 30%), rgb(19 16 26 / 0.72);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.045),
+    0 22px 50px -40px rgb(0 0 0 / 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+/* The glass base adds a gradient hairline; panels instead use a single lit top edge. */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  padding: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgb(var(--flow-violet-bright-rgb) / 0.28), transparent);
+  -webkit-mask: none;
+  mask: none;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .panel {
+    min-height: 14rem;
+  }
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.panel__title {
+  color: var(--flow-text);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: -0.008em;
+}
+.panel__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Lighter than the dark icon buttons, like the reference's expand control. */
+.panel-expand {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: none;
+}
+.panel-expand:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.panel-expand > svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.panel .status-badge {
+  font-size: 0.6875rem;
+}
+
+/* ── Active Workflow ──────────────────────────────────────────────────── */
+.workflow-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 1rem;
+}
+.workflow-row {
+  display: grid;
+  gap: 0.55rem;
+}
+.workflow-row__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.workflow-row__name {
+  min-width: 0;
+  overflow: hidden;
+  color: rgb(var(--flow-text-rgb) / 0.92);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workflow-row .status-badge {
+  flex: none;
+}
+.workflow-row__percent {
+  margin-left: auto;
+  color: rgb(var(--flow-text-rgb) / 0.92);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.workflow-row__detail {
+  color: rgb(var(--flow-text-secondary-rgb));
+  font-size: 0.85rem;
+}
+
+.progress-segments {
+  display: flex;
+  gap: 0.3rem;
+}
+.progress-segments__track {
+  position: relative;
+  flex: 1 1 0;
+  height: 0.3125rem;
+  overflow: hidden;
+  border-radius: var(--flow-radius-pill);
+  background: rgb(255 255 255 / 0.1);
+}
+.progress-segments__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--flow-lavender-rgb));
+  box-shadow: 0 0 10px rgb(var(--flow-violet-bright-rgb) / 0.55);
+}
+
+/* ── Pending approvals ────────────────────────────────────────────────── */
+.approvals {
+  min-width: 0;
+}
+.approvals-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.78rem;
+}
+.approvals-table th,
+.approvals-table td {
+  padding: 0.25rem 0.6rem 0.25rem 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  vertical-align: middle;
+}
+.approvals-table thead th {
+  padding-bottom: 0.65rem;
+  color: rgb(var(--flow-text-secondary-rgb) / 0.95);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+.approvals-table tbody th {
+  color: rgb(var(--flow-text-rgb) / 0.94);
+  font-weight: 400;
+}
+.approvals-table tbody td {
+  color: rgb(var(--flow-text-rgb) / 0.92);
+}
+.approvals-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.approvals-table tbody tr:hover,
+.approvals-table tbody tr[data-selected='true'] {
+  background: rgb(255 255 255 / 0.055);
+}
+
+/* Text-style button in the first cell: the keyboard-operable way to open a row. */
+.approval-open {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.approval-open:hover {
+  color: var(--flow-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.approval-state {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.4rem;
+  padding: 0.24em 0.5em;
+  border: 1px solid var(--flow-border-soft);
+  border-radius: 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.approval-state[data-state='pending'] {
+  color: rgb(var(--flow-text-secondary-rgb));
+  background: rgb(255 255 255 / 0.06);
+}
+.approval-state[data-state='approved'] {
+  border-color: rgb(var(--flow-green-rgb) / 0.32);
+  background: rgb(var(--flow-green-rgb) / 0.14);
+  color: rgb(178 235 171);
+}
+.approval-state[data-state='rejected'] {
+  border-color: rgb(var(--flow-red-rgb) / 0.32);
+  background: rgb(var(--flow-red-rgb) / 0.14);
+  color: rgb(var(--flow-red-rgb));
+}
+
+.wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wait > svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: rgb(var(--flow-text-rgb) / 0.85);
+  stroke-width: 1.7;
+}
+
+.approval-cards {
+  display: none;
+}
+.approval-card {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--flow-border-soft);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.04);
+  color: var(--flow-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.approval-card:hover,
+.approval-card:focus-visible {
+  border-color: var(--flow-border-strong);
+  background: rgb(255 255 255 / 0.065);
+}
+.approval-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.approval-card__title {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.approval-card__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+.approval-card__facts > span {
+  display: grid;
+  gap: 0.15rem;
+}
+.approval-card__fact-label {
+  color: rgb(var(--flow-text-secondary-rgb));
+  font-size: 0.72rem;
+}
+.approval-card__fact-value {
+  color: rgb(var(--flow-text-rgb) / 0.94);
+  font-size: 0.8125rem;
+}
+.approval-card > .approval-state {
+  margin: 0.65rem 0 0;
+}
+.detail__grid .approval-state {
+  margin-left: 0;
+}
+
+@media (max-width: 767px) {
+  .approvals-table {
+    display: none;
+  }
+  .approval-cards {
+    display: grid;
+    gap: 0.65rem;
+  }
+}
+
+/* ── AI recommendations ───────────────────────────────────────────────── */
+.rec-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0.75rem;
+}
+.rec-row {
+  --tone: var(--flow-red-rgb);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.35rem 0.4rem;
+  margin: -0.35rem -0.4rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--flow-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.rec-row:hover,
+.rec-row:focus-visible,
+.rec-row[data-selected='true'] {
+  background: rgb(255 255 255 / 0.055);
+}
+.rec-row[data-reviewed='true'] .rec-row__icon {
+  opacity: 0.8;
+}
+.rec-row[data-tone='red'] {
+  --tone: var(--flow-red-rgb);
+}
+.rec-row[data-tone='amber'] {
+  --tone: var(--flow-amber-rgb);
+}
+.rec-row[data-tone='cyan'] {
+  --tone: var(--flow-cyan-rgb);
+}
+.rec-row__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(var(--tone) / 0.38);
+  border-radius: 50%;
+  background: rgb(var(--tone) / 0.14);
+  color: rgb(var(--tone));
+}
+.rec-row__icon > svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 1.6;
+}
+.rec-row__body {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.rec-row__text {
+  color: rgb(var(--flow-text-rgb) / 0.92);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.rec-row__detail {
+  color: rgb(var(--flow-text-secondary-rgb));
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.rec-row .status-badge {
+  align-self: start;
+}
+
+.reviewed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgb(var(--flow-green-rgb) / 0.3);
+  border-radius: var(--flow-radius-pill);
+  background: rgb(var(--flow-green-rgb) / 0.12);
+  color: rgb(178 235 171);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.reviewed-tag > svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  stroke-width: 2;
+}
+
+/* ── Expanded views inside the dialog: roomier, same content ──────────── */
+.workflow-list[data-expanded='true'] {
+  gap: 1.5rem;
+}
+.workflow-list[data-expanded='true'] .workflow-row__name,
+.workflow-list[data-expanded='true'] .workflow-row__percent {
+  font-size: 1rem;
+}
+.approvals[data-expanded='true'] .approvals-table {
+  font-size: 0.9375rem;
+}
+.approvals[data-expanded='true'] .approvals-table th,
+.approvals[data-expanded='true'] .approvals-table td {
+  padding-block: 0.55rem;
+}
+.approvals[data-expanded='true'] .approvals-table thead th {
+  font-size: 0.8125rem;
+}
+.rec-list[data-expanded='true'] {
+  gap: 1.25rem;
+}
+.rec-list[data-expanded='true'] .rec-row__text {
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approvals-table tbody tr,
+  .rec-row {
+    transition: none;
+  }
+}
