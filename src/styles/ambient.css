@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Ambient page background. Pure CSS gradients + inline SVG; no WebGL, no
+   canvas. The base layer alone is a complete, acceptable fallback if filters
+   or SVG masks are unavailable.
+   ========================================================================== */
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  overflow: hidden;
+  background: rgb(var(--flow-bg-deep-rgb));
+  user-select: none;
+  pointer-events: none;
+  contain: layout paint style;
+}
+
+/* Near-black indigo base with a gentle lift through the middle of the page. */
+.ambient-bg__base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(24 16 38 / 0.9) 0%, transparent 60%),
+    linear-gradient(180deg, #0a0712 0%, #0c0817 38%, #08060f 72%, #060409 100%);
+}
+
+/* Violet bloom behind the left navigation and headline. */
+.ambient-bg__bloom {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.ambient-bg__bloom--left {
+  top: -18%;
+  left: -10%;
+  width: 62vw;
+  height: 78vh;
+  background: radial-gradient(
+    ellipse at 52% 48%,
+    rgb(126 63 214 / 0.38) 0%,
+    rgb(92 40 168 / 0.2) 34%,
+    rgb(56 22 110 / 0.08) 62%,
+    transparent 78%
+  );
+}
+
+/* Cooler, weaker illumination behind the workflow map. */
+.ambient-bg__bloom--map {
+  top: 28%;
+  left: 30%;
+  width: 66vw;
+  height: 56vh;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgb(86 78 196 / 0.16) 0%,
+    rgb(64 51 148 / 0.1) 42%,
+    transparent 72%
+  );
+}
+
+/* Low violet haze that separates the map from the lower panels. */
+.ambient-bg__bloom--floor {
+  bottom: -26%;
+  left: 8%;
+  width: 70vw;
+  height: 58vh;
+  background: radial-gradient(ellipse at 50% 50%, rgb(70 34 128 / 0.14) 0%, transparent 70%);
+}
+
+/* Organic vertical waveform ribbons near the top. */
+.ambient-bg__ribbons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(86vh, 900px);
+  overflow: visible;
+  mix-blend-mode: screen;
+}
+
+.ambient-bg__ribbon-halo {
+  filter: blur(22px);
+  opacity: 0.9;
+}
+
+.ambient-bg__ribbon-core {
+  filter: blur(6px);
+  opacity: 0.85;
+}
+
+.ambient-bg__ribbon-float {
+  transform-origin: 50% 0;
+  animation: ambient-ribbon-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-ribbon-drift {
+  from {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  to {
+    transform: translate3d(-6px, -12px, 0) scaleY(1.025);
+  }
+}
+
+/* Fine dot texture. Sits above the blooms so it reads as a grid, not a blur. */
+.ambient-bg__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(196 180 226 / 0.5) 0.75px, transparent 0.8px);
+  background-size: 26px 26px;
+  background-position: 12px 6px;
+  opacity: 0.28;
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 30%, #000 20%, rgb(0 0 0 / 0.35) 62%, transparent 100%);
+  mask-image: radial-gradient(120% 100% at 50% 30%, #000 20%, rgb(0 0 0 / 0.35) 62%, transparent 100%);
+}
+
+/* Keeps the corners quieter than the working area. */
+.ambient-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 42%, transparent 40%, rgb(3 2 8 / 0.55) 100%);
+}
+
+/* Phones: keep the bloom but pull the ribbons closer to the heading. */
+@media (max-width: 767px) {
+  .ambient-bg__bloom--left {
+    top: -8%;
+    left: -34%;
+    width: 118vw;
+    height: 52vh;
+  }
+  .ambient-bg__bloom--map {
+    top: 36%;
+    left: -10%;
+    width: 120vw;
+  }
+  .ambient-bg__ribbons {
+    height: 62vh;
+    transform: translateX(-16%);
+  }
+  .ambient-bg__dots {
+    background-size: 22px 22px;
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg__ribbon-float {
+    animation: none;
+  }
+}
+
+/* If blur is unsupported the ribbons still render as flat translucent shapes, and the base
+   gradients carry the composition. Nothing disappears. */
+@supports not (filter: blur(1px)) {
+  .ambient-bg__ribbon-halo {
+    opacity: 0.55;
+  }
+}

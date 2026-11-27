@@ -1,0 +1,92 @@
+@import './styles/tokens.css';
+@import './styles/ambient.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--flow-bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A modal dialog locks the page behind it. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--flow-bg);
+    color: var(--flow-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(var(--flow-violet-rgb) / 0.45);
+    color: var(--flow-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--flow-violet-bright-rgb) / 0.9);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* The document scrolls; overflow-x: clip stops stray horizontal overflow without creating a
+     scroll container, so position: sticky keeps working. */
+  .app-shell {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  #overlay-root {
+    position: relative;
+    z-index: var(--z-popover);
+  }
+}
+
+@layer utilities {
+  .min-h-app {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
+/* Temporary foundation view, replaced by the application shell in the next phase. */
+.foundation-preview {
+  position: relative;
+  z-index: var(--z-content);
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  gap: 0.5rem;
+  padding: var(--flow-gutter);
+  text-align: center;
+}
+
+.foundation-preview h1 {
+  font-size: var(--flow-text-title);
+  font-weight: 520;
+  letter-spacing: -0.025em;
+}
+
+.foundation-preview p {
+  color: var(--flow-text-secondary);
+}

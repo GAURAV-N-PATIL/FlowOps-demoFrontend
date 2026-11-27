@@ -14,8 +14,8 @@ The archive is an implementation guide only and is ignored by Git.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 0 | Reference analysis and repository preparation | In progress |
-| 1 | Project foundation: Vite, React, TypeScript, Tailwind, tokens | Pending |
+| 0 | Reference analysis and repository preparation | Complete |
+| 1 | Project foundation: Vite, React, TypeScript, Tailwind, tokens | Complete |
 | 2 | Application shell: navigation, header, search, profile, notifications | Pending |
 | 3 | Dashboard foundation: intro, KPI cards, primary action | Pending |
 | 4 | Workflow visualization: SVG cards, connectors, priority key | Pending |
@@ -31,6 +31,9 @@ The archive is an implementation guide only and is ignored by Git.
 | Phase | Command | Result |
 | --- | --- | --- |
 | 0 | `git check-ignore finalbuildflowops.zip` | Passed |
+| 1 | `npm run dev -- --port 5180` | Passed (HTTP 200) |
+| 1 | `npm run typecheck` | Passed |
+| 1 | `npm run build` | Passed |
 
 ## Notes
 
